@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 212 30% 3%;
+    --foreground: 0 0% 94%;
+
+    --card: 210 22% 6%;
+    --card-foreground: 0 0% 94%;
+
+    --popover: 210 22% 6%;
+    --popover-foreground: 0 0% 94%;
+
+    --primary: 158 70% 37%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 18% 9%;
+    --secondary-foreground: 0 0% 94%;
+
+    --muted: 210 14% 12%;
+    --muted-foreground: 210 10% 62%;
+
+    --accent: 40 90% 55%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 10% 10%;
+    --input: 210 14% 12%;
+    --ring: 158 70% 37%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 212 30% 4%;
+    --sidebar-foreground: 0 0% 94%;
+    --sidebar-primary: 158 70% 37%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 18% 8%;
+    --sidebar-accent-foreground: 0 0% 94%;
+    --sidebar-border: 210 10% 10%;
+    --sidebar-ring: 158 70% 37%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.03em;
+  }
+
+  /* Noise texture overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    background: linear-gradient(135deg, hsl(158 70% 37%), hsl(158 60% 50%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(40 90% 55%), hsl(35 85% 65%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-hero {
+    background: linear-gradient(180deg, hsl(212 30% 3%) 0%, hsl(212 25% 6%) 50%, hsl(212 30% 3%) 100%);
+  }
+
+  .bg-gradient-cta {
+    background: linear-gradient(135deg, hsl(158 70% 37%), hsl(158 55% 42%));
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 40px -10px hsl(158 70% 37% / 0.35);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 30px -8px hsl(40 90% 55% / 0.3);
+  }
+
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(158 70% 37% / 0.3), transparent);
+  }
+
+  .font-mono-nums {
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Scroll progress bar */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, hsl(40 90% 55%), hsl(35 85% 65%));
+    z-index: 9998;
+    transform-origin: left;
+  }
+
+  /* Shimmer effect for CTAs */
+  .shimmer-btn {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsla(0, 0%, 100%, 0.15),
+      transparent
+    );
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 200%; }
+  }
+
+  /* Animated gradient border */
+  .gradient-border-animated {
+    position: relative;
+    z-index: 0;
+  }
+  .gradient-border-animated::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(
+      var(--gradient-angle, 0deg),
+      hsl(158 70% 37%),
+      hsl(40 90% 55%),
+      hsl(158 70% 37%)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: rotate-gradient 4s linear infinite;
+    z-index: -1;
+  }
+
+  @keyframes rotate-gradient {
+    to { --gradient-angle: 360deg; }
+  }
+
+  @property --gradient-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  /* 3D tilt perspective container */
+  .perspective-card {
+    perspective: 800px;
+  }
+  .perspective-card > * {
+    transition: transform 0.4s ease;
+  }
+  .perspective-card:hover > * {
+    transform: rotateY(-3deg) rotateX(2deg) scale(1.02);
+  }
+
+  /* Floating animation */
+  .float-subtle {
+    animation: float-subtle 6s ease-in-out infinite;
+  }
+  @keyframes float-subtle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* Pulse glow for urgent badges */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 10px -3px hsl(158 70% 37% / 0.4); }
+    50% { box-shadow: 0 0 25px -3px hsl(158 70% 37% / 0.7); }
+  }
+}
